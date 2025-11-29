@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Pollution Diffusion — Controls</title>
+
+  <!-- Favicon -->
+  <link rel="icon" href="favicon.ico" type="image/x-icon">
+
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    /* Quick CSS fix for canvas to fill its container */
+    #viz {
+      width: 100%;
+      height: 500px;
+      border: 1px solid #333;
+    }
+    #canvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+    }
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      padding: 10px 20px;
+      background: #222;
+      color: #fff;
+    }
+    .main {
+      display: flex;
+      padding: 20px;
+      gap: 20px;
+    }
+    .controls {
+      width: 300px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .controls label {
+      display: flex;
+      flex-direction: column;
+      font-weight: bold;
+    }
+    .controls input {
+      margin-top: 5px;
+      padding: 5px;
+    }
+    .run {
+      margin-top: 10px;
+      padding: 10px;
+      background: #007bff;
+      color: white;
+      border: none;
+      cursor: pointer;
+    }
+    .viz {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .controls-bottom {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .controls-bottom button.green {
+      padding: 5px 10px;
+      background: #28a745;
+      color: white;
+      border: none;
+      cursor: pointer;
+    }
+    .footer {
+      text-align: center;
+      padding: 10px;
+      background: #f1f1f1;
+      margin-top: 20px;
+    }
+  </style>
+</head>
+<body>
+  <div id="app">
+    <header class="topbar">
+      <div class="brand">Pollution Diffusion — Controls</div>
+      <div class="url">localhost:4000</div>
+    </header>
+
+    <main class="main">
+      <!-- Left: Controls -->
+      <aside class="controls">
+        <h2>Controls</h2>
+
+        <label>Grid X (nx)
+          <input id="nx" type="number" min="10" max="500" step="1" value="120">
+        </label>
+
+        <label>Grid Y (ny)
+          <input id="ny" type="number" min="10" max="500" step="1" value="80">
+        </label>
+
+        <label>dx (spatial step)
+          <input id="dx" type="number" step="0.1" value="1.0">
+        </label>
+
+        <label>D (diffusion coeff)
+          <input id="D" type="number" step="0.1" value="1.0">
+        </label>
+
+        <label>Time-steps
+          <input id="timesteps" type="number" min="1" step="1" value="800">
+        </label>
+
+        <label>dt (time step)
+          <input id="dt" type="number" step="0.01" value="0.1">
+        </label>
+
+        <label>Snapshot every k steps
+          <input id="snapK" type="number" min="1" step="1" value="40">
+        </label>
+
+        <label>Source X (optional)
+          <input id="sx" type="number" min="0" step="1" value="60">
+        </label>
+
+        <label>Source Y (optional)
+          <input id="sy" type="number" min="0" step="1" value="40">
+        </label>
+
+        <label>Source strength (per step)
+          <input id="sstr" type="number" step="0.1" value="5">
+        </label>
+
+        <label>Source radius (cells)
+          <input id="sradius" type="number" min="1" step="1" value="3">
+        </label>
+
+        <button id="runBtn" class="run">Run Simulation</button>
+
+        <p class="hint">Click Run → frontend computes → animation will appear on the right.</p>
+      </aside>
+
+      <!-- Right: Visualization -->
+      <section class="viz">
+        <h2>Visualization</h2>
+        <div id="viz">
+          <canvas id="canvas"></canvas>
+        </div>
+
+        <div class="controls-bottom">
+          <button id="playPause" class="green">Play/Pause</button>
+          <button id="stepBack" class="green">Step −</button>
+          <button id="stepForward" class="green">Step +</button>
+          <div class="stepCounter">Step: <span id="curStep">0</span> / <span id="totStep">0</span></div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">Built with HTML · CSS · JavaScript — Frontend demo</footer>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
